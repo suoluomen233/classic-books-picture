@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>活着 · 成人绘本</title>
+<style>
+  :root{
+    --paper:#f8f5ee;
+    --paper-deep:#f1ecdf;
+    --ink:#38362f;
+    --ink-soft:#6e6a5e;
+    --earth:#7a5c3d;
+    --paddy:#5e7355;
+    --dusk:#a05c3b;
+    --line:#e3dbc9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","STSong","SimSun",Georgia,serif;
+    line-height:1.9;
+    overflow-x:hidden;
+  }
+  .cover{
+    min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;position:relative;padding:4rem 1.5rem;
+    background:radial-gradient(ellipse at 50% 120%, rgba(122,92,61,.14), transparent 60%), var(--paper);
+  }
+  .cover .eyebrow{letter-spacing:.5em;font-size:.85rem;color:var(--ink-soft);margin-bottom:2rem;}
+  .cover h1{font-size:clamp(3rem,9vw,6.5rem);font-weight:700;letter-spacing:.3em;color:var(--earth);margin-bottom:1rem;}
+  .cover .subtitle{font-size:1.05rem;color:var(--ink-soft);letter-spacing:.2em;margin-bottom:3rem;}
+  .cover .rule{width:64px;height:2px;background:var(--dusk);margin-bottom:3rem;}
+  .cover .quote{max-width:560px;font-style:italic;color:var(--ink-soft);font-size:1.05rem;}
+  .scroll-hint{position:absolute;bottom:2.5rem;color:var(--ink-soft);font-size:.8rem;letter-spacing:.3em;animation:bob 2.4s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+  .page{max-width:860px;margin:0 auto;padding:6rem 1.5rem;}
+  .page-num{text-align:center;font-size:.75rem;letter-spacing:.4em;color:var(--dusk);margin-bottom:1.2rem;}
+  .page h2{text-align:center;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--earth);letter-spacing:.15em;margin-bottom:.8rem;}
+  .page .h2-en{text-align:center;font-size:.8rem;letter-spacing:.35em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:3rem;}
+  .page p{margin-bottom:1.4rem;font-size:1.05rem;text-align:justify;}
+  .lead::first-letter{float:left;font-size:3.4em;line-height:.9;padding-right:.12em;color:var(--paddy);font-weight:700;}
+  figure{margin:3rem 0;text-align:center;}
+  figure img{width:100%;border-radius:6px;box-shadow:0 12px 40px rgba(56,54,47,.18);border:8px solid #fff;}
+  figcaption{margin-top:.9rem;font-size:.85rem;color:var(--ink-soft);letter-spacing:.1em;}
+  .divider{max-width:860px;margin:0 auto;padding:0 1.5rem;}
+  .divider .band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:2.5rem 0;text-align:center;color:var(--ink-soft);font-style:italic;letter-spacing:.12em;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;margin-top:2.5rem;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:1.8rem 1.5rem;box-shadow:0 4px 18px rgba(56,54,47,.06);transition:transform .25s ease, box-shadow .25s ease;}
+  .card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(56,54,47,.12);}
+  .card .num{font-size:1.8rem;font-weight:700;color:var(--paddy);font-family:Georgia,serif;margin-bottom:.5rem;}
+  .card h3{font-size:1.1rem;color:var(--earth);margin-bottom:.6rem;letter-spacing:.08em;}
+  .card p{font-size:.92rem;color:var(--ink-soft);text-align:left;line-height:1.75;margin:0;}
+  .quote-block{background:var(--paper-deep);border-left:4px solid var(--dusk);padding:1.6rem 2rem;margin:2rem 0;border-radius:0 8px 8px 0;}
+  .quote-block .zh{font-size:1.15rem;color:var(--ink);margin-bottom:.6rem;}
+  .quote-block .en{font-size:.88rem;color:var(--ink-soft);font-style:italic;}
+  .chapter-list{list-style:none;margin-top:2rem;}
+  .chapter-list li{display:flex;gap:1.2rem;align-items:baseline;padding:1rem .5rem;border-bottom:1px dashed var(--line);}
+  .chapter-list .cname{min-width:7.5em;font-weight:700;color:var(--earth);letter-spacing:.05em;}
+  .chapter-list .cdesc{font-size:.95rem;color:var(--ink-soft);}
+  .ending{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4rem 1.5rem;background:linear-gradient(to bottom, var(--paper), #efece2);}
+  .ending h2{font-size:clamp(1.8rem,5vw,3rem);color:var(--earth);letter-spacing:.2em;margin-bottom:2rem;}
+  .ending p{max-width:620px;color:var(--ink-soft);font-size:1.05rem;}
+  .ending .sig{margin-top:3rem;font-size:.85rem;letter-spacing:.3em;color:var(--dusk);}
+  .toc{position:fixed;top:50%;right:1.2rem;transform:translateY(-50%);display:flex;flex-direction:column;gap:.9rem;z-index:10;}
+  .toc a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:background .2s;}
+  .toc a:hover{background:var(--earth);}
+  .backlink{text-align:center;padding:2rem;font-size:.9rem;}
+  .backlink a{color:var(--earth);text-decoration:none;border-bottom:1px solid var(--line);}
+  @media(max-width:900px){.toc{display:none;}}
+</style>
+</head>
+<body>
+
+<nav class="toc">
+  <a href="#cover" title="封面"></a>
+  <a href="#p1" title="这本书是什么"></a>
+  <a href="#p2" title="作者余华"></a>
+  <a href="#p3" title="福贵的一生"></a>
+  <a href="#p4" title="核心思想"></a>
+  <a href="#p5" title="人物谱"></a>
+  <a href="#p6" title="金句"></a>
+  <a href="#p7" title="为何仍要读"></a>
+</nav>
+
+<header class="cover" id="cover">
+  <div class="eyebrow">一 本 给 成 年 人 的 绘 本</div>
+  <h1>活 着</h1>
+  <div class="subtitle">TO LIVE · 余华 著 · 1993</div>
+  <div class="rule"></div>
+  <p class="quote">"人是为活着本身而活着的，而不是为了活着之外的任何事物所活着。"</p>
+  <div class="scroll-hint">向 下 翻 页 ↓</div>
+</header>
+
+<section class="page" id="p1">
+  <div class="page-num">第 一 页</div>
+  <h2>这本书是什么</h2>
+  <div class="h2-en">What is this book</div>
+  <p class="lead">《活着》是余华 1993 年出版的长篇小说，全文仅十二万字，却被称为"中国当代文学最催泪的经典"。它以一个下乡采风的年轻人为叙述者，听老人福贵平静地讲述自己一生的故事。</p>
+  <p>地主少爷福贵赌光家产，从此被命运一锤接着一锤地敲打：父亲气死、母亲病故、儿子献血夭折、女儿难产离世、妻子、女婿、外孙相继离开。最后陪伴他的，只剩一头同样苍老的牛。他失去了一切，却学会了把苦难唱成田埂上的歌谣。</p>
+  <figure>
+    <img src="images/Watercolor_illustration__Chine_2026-12-02T00-08-53.jpg" alt="黄昏田埂上的老人与老牛">
+    <figcaption>"老人和牛渐渐远去……炊烟在农舍的屋顶袅袅升起。"</figcaption>
+  </figure>
+</section>
+
+<div class="divider"><div class="band">"以笑的方式哭，在死亡的伴随下活着。"——余华</div></div>
+
+<section class="page" id="p2">
+  <div class="page-num">第 二 页</div>
+  <h2>作者：余华</h2>
+  <div class="h2-en">About Yu Hua · 1960–</div>
+  <p><b>余华</b>，浙江海盐人，曾做过五年牙医，1983 年开始写作，是先锋文学的代表作家。早期作品冷酷锋利，《活着》是他向"温情叙事"的转身——他把笔从解剖刀变成了灯。</p>
+  <p>《活着》的灵感来自美国民歌《老黑奴》：那位老黑奴一生苦难却对世界毫无怨言。小说荣获意大利格林扎纳·卡佛文学奖等多项国际大奖，1994 年被张艺谋改编为同名电影。余华说自己写的是"眼泪的宽广和丰富，绝望的不存在"。</p>
+</section>
+
+<section class="page" id="p3">
+  <div class="page-num">第 三 页</div>
+  <h2>福贵的一生</h2>
+  <div class="h2-en">Fugui's Life</div>
+  <p class="lead">年轻时的福贵是"徐家的败家子"：赌博、嫖妓、骑在长根背上去私塾。输光田产那一夜，他从少爷变成了佃户。也是从那一夜起，他才开始真正"做人"。</p>
+  <p>此后四十年的中国动荡——内战、土改、大跃进、文革——都碾过这个家庭。福贵被抓壮丁又死里逃生；回家后发现女儿凤霞因病聋哑；儿子有庆为县长夫人献血被抽干了血；凤霞好容易嫁给好人二喜，却死于难产；家珍拖着软骨病撑到最后一刻；二喜被水泥板夹死；外孙苦根吃豆子撑死。每一次，福贵都亲手埋下一个亲人，然后回到田里，接着种地。</p>
+  <figure>
+    <img src="images/Watercolor_illustration__Chine_2026-12-02T00-09-08.jpg" alt="皮影戏">
+    <figcaption>年轻时的福贵爱唱皮影戏——灯光亮起又熄灭，像他起起落落的一生。</figcaption>
+  </figure>
+</section>
+
+<section class="page" id="p4">
+  <div class="page-num">第 四 页</div>
+  <h2>六个核心思想</h2>
+  <div class="h2-en">Six Core Ideas</div>
+  <div class="cards">
+    <div class="card"><div class="num">01</div><h3>为活着而活着</h3><p>生命的意义不在任何外部目标，而在"活着"这个状态本身。</p></div>
+    <div class="card"><div class="num">02</div><h3>苦难与承受</h3><p>命运不给理由，人给承受以尊严。福贵不控诉，他只是接着活。</p></div>
+    <div class="card"><div class="num">03</div><h3>苦难中的温情</h3><p>家珍的不离、凤霞的笑、二喜的憨——微光在最暗处才最亮。</p></div>
+    <div class="card"><div class="num">04</div><h3>时代与个体</h3><p>宏大的历史落在普通人身上，就是一口米、一条命。小人物承担一切。</p></div>
+    <div class="card"><div class="num">05</div><h3>讲述即疗愈</h3><p>福贵平静地复述一生时，叙述本身成了与命运的和解。</p></div>
+    <div class="card"><div class="num">06</div><h3>土地与日常</h3><p>犁田、吃饭、睡觉——日常是最后的堡垒，也是最深的哲学。</p></div>
+  </div>
+</section>
+
+<section class="page" id="p5">
+  <div class="page-num">第 五 页</div>
+  <h2>人物谱</h2>
+  <div class="h2-en">Character Map</div>
+  <p>这些名字朴素得像田里的庄稼，每一个都让人心疼：</p>
+  <ul class="chapter-list">
+    <li><span class="cname">福贵</span><span class="cdesc">从纨绔子弟到沉默农夫，一生失去所有至亲，仍善待世界。</span></li>
+    <li><span class="cname">家珍</span><span class="cdesc">福贵之妻，米行千金，用一生的温顺与坚韧守住这个家。</span></li>
+    <li><span class="cname">凤霞</span><span class="cdesc">聋哑的女儿，笑容干净，短暂的幸福终结于产床。</span></li>
+    <li><span class="cname">有庆</span><span class="cdesc">赤着脚跑十里路喂羊的少年，死于一场荒诞的"献血"。</span></li>
+    <li><span class="cname">二喜</span><span class="cdesc">偏头女婿，朴实善良，把凤霞和苦根当作命。</span></li>
+    <li><span class="cname">苦根</span><span class="cdesc">凤霞留下的孩子，死于一锅难得吃上的豆子——贫穷的反讽。</span></li>
+    <li><span class="cname">老牛"福贵"</span><span class="cdesc">老人给牛也起名福贵："今天有庆、二喜耕了一亩……"他用名字让一家人都活着。</span></li>
+  </ul>
+  <figure>
+    <img src="images/Watercolor_illustration__Chine_2026-12-02T00-09-26.jpg" alt="清晨的村庄与稻田">
+    <figcaption>"我知道黄昏正在转瞬即逝，黑夜从天而降了。"</figcaption>
+  </figure>
+</section>
+
+<section class="page" id="p6">
+  <div class="page-num">第 六 页</div>
+  <h2>值得抄下来的句子</h2>
+  <div class="h2-en">Sentences to Keep</div>
+  <div class="quote-block">
+    <div class="zh">人是为活着本身而活着的，而不是为了活着之外的任何事物所活着。</div>
+    <div class="en">To live for the sake of living itself, not for anything beyond living.</div>
+  </div>
+  <div class="quote-block">
+    <div class="zh">少年去游荡，中年想掘藏，老年做和尚。</div>
+    <div class="en">In youth we wander; in middle age we dig for treasure; in old age we become monks.</div>
+  </div>
+  <div class="quote-block">
+    <div class="zh">以笑的方式哭，在死亡的伴随下活着。</div>
+    <div class="en">Weep with a smile; live in the company of death.</div>
+  </div>
+  <div class="quote-block">
+    <div class="zh">没有什么比时间更具有说服力了，因为时间无需通知我们就可以改变一切。</div>
+    <div class="en">Nothing is more convincing than time, for it changes everything without warning.</div>
+  </div>
+  <div class="quote-block">
+    <div class="zh">生活是属于自己的感受，不属于任何别人的看法。</div>
+    <div class="en">Life belongs to one's own feelings, never to the opinions of others.</div>
+  </div>
+</section>
+
+<section class="page" id="p7">
+  <div class="page-num">第 七 页</div>
+  <h2>今天的我们为什么还要读</h2>
+  <div class="h2-en">Why It Still Matters</div>
+  <p class="lead">在一个热衷讨论"意义"的时代，《活着》给出最朴素的答案：先活着。福贵从不追问意义，他只是把每一天的犁扶稳、把每一顿饭吃下去——而恰恰是这种不追问，成了对命运最有力的回答。</p>
+  <p>这本书也是中国二十世纪的一面镜子。读懂福贵，就读懂了我们的祖辈如何挨过那些年月——以及我们身上那份沉默的韧性从何而来。</p>
+</section>
+
+<footer class="ending">
+  <h2>炊烟升起，粗歌远扬</h2>
+  <p>"老人和牛渐渐远去，我听到老人粗哑的令人感动的嗓音在远处传来，他的歌声在空旷的傍晚像风一样飘扬。"</p>
+  <div class="sig">—— 《活着》· 结尾</div>
+</footer>
+
+<div class="backlink"><a href="../index.html">← 返回经典书籍书架</a></div>
+
+</body>
+</html>

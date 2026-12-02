@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>经典书籍 · 成人绘本书架</title>
+<meta name="description" content="五本经典书籍的成人绘本次读页：小王子、活着、百年孤独、月亮与六便士、瓦尔登湖。">
+<style>
+  :root{
+    --paper:#f8f5ee;
+    --ink:#3a3a34;
+    --ink-soft:#6f6b5f;
+    --line:#e0d8c6;
+    --gold:#b08d3e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","STSong","SimSun",Georgia,serif;
+    line-height:1.9;
+  }
+  header{
+    min-height:52vh;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+    padding:4rem 1.5rem;
+    background:radial-gradient(ellipse at 50% 130%, rgba(176,141,62,.13), transparent 60%), var(--paper);
+  }
+  header .eyebrow{letter-spacing:.5em;font-size:.85rem;color:var(--ink-soft);margin-bottom:1.8rem;}
+  header h1{font-size:clamp(2.4rem,7vw,4.8rem);letter-spacing:.2em;color:var(--gold);margin-bottom:1rem;}
+  header .subtitle{color:var(--ink-soft);font-size:1.02rem;letter-spacing:.15em;max-width:600px;}
+  .shelf{
+    max-width:1080px;margin:0 auto;padding:3rem 1.5rem 6rem;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;
+  }
+  .book{
+    background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    box-shadow:0 6px 24px rgba(58,58,52,.08);
+    transition:transform .3s ease, box-shadow .3s ease;
+    text-decoration:none;color:inherit;display:flex;flex-direction:column;
+  }
+  .book:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(58,58,52,.16);}
+  .book .thumb{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;}
+  .book .body{padding:1.6rem 1.5rem 1.8rem;flex:1;display:flex;flex-direction:column;}
+  .book .tag{font-size:.72rem;letter-spacing:.3em;color:var(--gold);margin-bottom:.5rem;}
+  .book h2{font-size:1.5rem;letter-spacing:.1em;margin-bottom:.3rem;}
+  .book .meta{font-size:.85rem;color:var(--ink-soft);margin-bottom:.9rem;}
+  .book .desc{font-size:.93rem;color:var(--ink-soft);line-height:1.8;flex:1;}
+  .book .go{margin-top:1.2rem;font-size:.88rem;color:var(--ink);letter-spacing:.15em;border-bottom:1px solid var(--gold);align-self:flex-start;padding-bottom:2px;}
+  footer{text-align:center;padding:2.5rem;color:var(--ink-soft);font-size:.85rem;letter-spacing:.2em;border-top:1px solid var(--line);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">给 成 年 人 的 绘 本 系 列</div>
+  <h1>经典书籍书架</h1>
+  <div class="subtitle">五本值得一生重读的书——像小时候读绘本一样，一页一页，慢慢读。</div>
+</header>
+
+<div class="shelf">
+  <a class="book" href="books/little-prince/index.html">
+    <img class="thumb" src="books/little-prince/images/Watercolor_picture_book_illust_2026-12-02T00-07-12.jpg" alt="小王子">
+    <div class="body">
+      <div class="tag">法国 · 童话寓言</div>
+      <h2>小王子</h2>
+      <div class="meta">圣埃克苏佩里 · 1943</div>
+      <div class="desc">真正重要的东西，用眼睛是看不见的。一场星际旅行，一封写给所有"曾经是孩子的大人"的信。</div>
+      <div class="go">翻开绘本 →</div>
+    </div>
+  </a>
+  <a class="book" href="books/to-live/index.html">
+    <img class="thumb" src="books/to-live/images/Watercolor_illustration__Chine_2026-12-02T00-08-53.jpg" alt="活着">
+    <div class="body">
+      <div class="tag">中国 · 当代经典</div>
+      <h2>活着</h2>
+      <div class="meta">余华 · 1993</div>
+      <div class="desc">人是为活着本身而活着的。福贵失去了一切，却学会了把苦难唱成田埂上的歌谣。</div>
+      <div class="go">翻开绘本 →</div>
+    </div>
+  </a>
+  <a class="book" href="books/one-hundred-years/index.html">
+    <img class="thumb" src="books/one-hundred-years/images/Watercolor_illustration__magic_2026-12-02T00-10-43.jpg" alt="百年孤独">
+    <div class="body">
+      <div class="tag">哥伦比亚 · 魔幻现实</div>
+      <h2>百年孤独</h2>
+      <div class="meta">马尔克斯 · 1967</div>
+      <div class="desc">布恩迪亚家族七代人的百年兴衰。失眠会传染，大雨下四年，孤独是这个家族共同的胎记。</div>
+      <div class="go">翻开绘本 →</div>
+    </div>
+  </a>
+  <a class="book" href="books/moon-and-sixpence/index.html">
+    <img class="thumb" src="books/moon-and-sixpence/images/Watercolor_illustration__pictu_2026-12-02T00-13-33.jpg" alt="月亮与六便士">
+    <div class="body">
+      <div class="tag">英国 · 理想与现实</div>
+      <h2>月亮与六便士</h2>
+      <div class="meta">毛姆 · 1919</div>
+      <div class="desc">满地都是六便士，他却抬头看见了月亮。一个四十岁证券经纪人抛家弃业去画画的故事。</div>
+      <div class="go">翻开绘本 →</div>
+    </div>
+  </a>
+  <a class="book" href="books/walden/index.html">
+    <img class="thumb" src="books/walden/images/Watercolor_picture_book_illust_2026-12-01T23-58-28.jpg" alt="瓦尔登湖">
+    <div class="body">
+      <div class="tag">美国 · 自然文学</div>
+      <h2>瓦尔登湖</h2>
+      <div class="meta">梭罗 · 1854</div>
+      <div class="desc">湖畔独居两年的生活实验：把物质压缩到最低，把省下的时间全部用来真正地活着。</div>
+      <div class="go">翻开绘本 →</div>
+    </div>
+  </a>
+</div>
+
+<footer>书 架 常 新 · 慢 慢 读</footer>
+
+</body>
+</html>

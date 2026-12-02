@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>月亮与六便士 · 成人绘本</title>
+<style>
+  :root{
+    --paper:#f6f4ef;
+    --paper-deep:#eceae2;
+    --ink:#33343a;
+    --ink-soft:#66686f;
+    --night:#33415e;
+    --moon:#c8a12b;
+    --sea:#3f7a70;
+    --line:#dedacc;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","STSong","SimSun",Georgia,serif;
+    line-height:1.9;
+    overflow-x:hidden;
+  }
+  .cover{
+    min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;position:relative;padding:4rem 1.5rem;
+    background:radial-gradient(ellipse at 50% 120%, rgba(51,65,94,.15), transparent 60%), var(--paper);
+  }
+  .cover .eyebrow{letter-spacing:.5em;font-size:.85rem;color:var(--ink-soft);margin-bottom:2rem;}
+  .cover h1{font-size:clamp(2.4rem,7.5vw,5.4rem);font-weight:700;letter-spacing:.18em;color:var(--night);margin-bottom:1rem;}
+  .cover .subtitle{font-size:1.05rem;color:var(--ink-soft);letter-spacing:.2em;margin-bottom:3rem;}
+  .cover .rule{width:64px;height:2px;background:var(--moon);margin-bottom:3rem;}
+  .cover .quote{max-width:560px;font-style:italic;color:var(--ink-soft);font-size:1.05rem;}
+  .scroll-hint{position:absolute;bottom:2.5rem;color:var(--ink-soft);font-size:.8rem;letter-spacing:.3em;animation:bob 2.4s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+  .page{max-width:860px;margin:0 auto;padding:6rem 1.5rem;}
+  .page-num{text-align:center;font-size:.75rem;letter-spacing:.4em;color:var(--moon);margin-bottom:1.2rem;}
+  .page h2{text-align:center;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--night);letter-spacing:.15em;margin-bottom:.8rem;}
+  .page .h2-en{text-align:center;font-size:.8rem;letter-spacing:.35em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:3rem;}
+  .page p{margin-bottom:1.4rem;font-size:1.05rem;text-align:justify;}
+  .lead::first-letter{float:left;font-size:3.4em;line-height:.9;padding-right:.12em;color:var(--moon);font-weight:700;}
+  figure{margin:3rem 0;text-align:center;}
+  figure img{width:100%;border-radius:6px;box-shadow:0 12px 40px rgba(51,52,58,.18);border:8px solid #fff;}
+  figcaption{margin-top:.9rem;font-size:.85rem;color:var(--ink-soft);letter-spacing:.1em;}
+  .divider{max-width:860px;margin:0 auto;padding:0 1.5rem;}
+  .divider .band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:2.5rem 0;text-align:center;color:var(--ink-soft);font-style:italic;letter-spacing:.12em;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;margin-top:2.5rem;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:1.8rem 1.5rem;box-shadow:0 4px 18px rgba(51,52,58,.06);transition:transform .25s ease, box-shadow .25s ease;}
+  .card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(51,52,58,.12);}
+  .card .num{font-size:1.8rem;font-weight:700;color:var(--moon);font-family:Georgia,serif;margin-bottom:.5rem;}
+  .card h3{font-size:1.1rem;color:var(--night);margin-bottom:.6rem;letter-spacing:.08em;}
+  .card p{font-size:.92rem;color:var(--ink-soft);text-align:left;line-height:1.75;margin:0;}
+  .quote-block{background:var(--paper-deep);border-left:4px solid var(--moon);padding:1.6rem 2rem;margin:2rem 0;border-radius:0 8px 8px 0;}
+  .quote-block .zh{font-size:1.15rem;color:var(--ink);margin-bottom:.6rem;}
+  .quote-block .en{font-size:.88rem;color:var(--ink-soft);font-style:italic;}
+  .chapter-list{list-style:none;margin-top:2rem;}
+  .chapter-list li{display:flex;gap:1.2rem;align-items:baseline;padding:1rem .5rem;border-bottom:1px dashed var(--line);}
+  .chapter-list .cname{min-width:9.5em;font-weight:700;color:var(--night);letter-spacing:.05em;}
+  .chapter-list .cdesc{font-size:.95rem;color:var(--ink-soft);}
+  .ending{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4rem 1.5rem;background:linear-gradient(to bottom, var(--paper), #e8e7df);}
+  .ending h2{font-size:clamp(1.8rem,5vw,3rem);color:var(--night);letter-spacing:.2em;margin-bottom:2rem;}
+  .ending p{max-width:620px;color:var(--ink-soft);font-size:1.05rem;}
+  .ending .sig{margin-top:3rem;font-size:.85rem;letter-spacing:.3em;color:var(--moon);}
+  .toc{position:fixed;top:50%;right:1.2rem;transform:translateY(-50%);display:flex;flex-direction:column;gap:.9rem;z-index:10;}
+  .toc a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:background .2s;}
+  .toc a:hover{background:var(--night);}
+  .backlink{text-align:center;padding:2rem;font-size:.9rem;}
+  .backlink a{color:var(--night);text-decoration:none;border-bottom:1px solid var(--line);}
+  @media(max-width:900px){.toc{display:none;}}
+</style>
+</head>
+<body>
+
+<nav class="toc">
+  <a href="#cover" title="封面"></a>
+  <a href="#p1" title="这本书是什么"></a>
+  <a href="#p2" title="作者毛姆"></a>
+  <a href="#p3" title="思特里克兰德的一生"></a>
+  <a href="#p4" title="核心思想"></a>
+  <a href="#p5" title="人物谱"></a>
+  <a href="#p6" title="金句"></a>
+  <a href="#p7" title="为何仍要读"></a>
+</nav>
+
+<header class="cover" id="cover">
+  <div class="eyebrow">一 本 给 成 年 人 的 绘 本</div>
+  <h1>月亮与六便士</h1>
+  <div class="subtitle">THE MOON AND SIXPENCE · 毛姆 著 · 1919</div>
+  <div class="rule"></div>
+  <p class="quote">"满地都是六便士，他却抬头看见了月亮。"</p>
+  <div class="scroll-hint">向 下 翻 页 ↓</div>
+</header>
+
+<section class="page" id="p1">
+  <div class="page-num">第 一 页</div>
+  <h2>这本书是什么</h2>
+  <div class="h2-en">What is this book</div>
+  <p class="lead">《月亮与六便士》是英国作家毛姆 1919 年出版的长篇小说，以法国后印象派画家<b>高更</b>为原型。"月亮"是高悬头顶的理想，"六便士"是俯拾皆是的世俗生活——书名本身就是全书最大的隐喻。</p>
+  <p>主人公查尔斯·思特里克兰德，伦敦证券经纪人，四十岁，有体面的工作和美满的家庭。某天他留下一张字条便离家出走，从此不再回头——不是为了女人，而是为了画画。毛姆借"我"的眼睛追访他一生：巴黎的阁楼、马赛的码头、塔希提的丛林，追问一个让所有人不安的问题：<b>一个人究竟有没有权利，为了理想抛弃一切？</b></p>
+  <figure>
+    <img src="images/Watercolor_illustration__pictu_2026-12-02T00-13-09.jpg" alt="伦敦街头的告别">
+    <figcaption>"我告诉你我必须画画。我由不了我自己。一个人要是跌进水里，他游泳得好不好是无关紧要的，反正他得挣扎出去，不然就得淹死。"</figcaption>
+  </figure>
+</section>
+
+<div class="divider"><div class="band">"世界上只有少数人能够最终达到自己的理想。"</div></div>
+
+<section class="page" id="p2">
+  <div class="page-num">第 二 页</div>
+  <h2>作者：毛姆</h2>
+  <div class="h2-en">About W. S. Maugham · 1874–1965</div>
+  <p><b>威廉·萨默塞特·毛姆</b>，英国小说家、剧作家。幼年父母双亡、口吃不善交际，从医学院毕业后弃医从文，却以冷静、毒辣、不动声色的笔调成为二十世纪英语世界最会讲故事的人——他自称"二流作家中的第一流"。</p>
+  <p>毛姆一生游历世界，做过战地情报员，足迹遍及南太平洋。代表作还有《人性的枷锁》《面纱》《刀锋》。他笔下从不审判人物——对思特里克兰德这样一个"混蛋天才"，他只记录，不辩护，也不谴责，把评判留给读者。</p>
+</section>
+
+<section class="page" id="p3">
+  <div class="page-num">第 三 页</div>
+  <h2>思特里克兰德的一生</h2>
+  <div class="h2-en">Strickland's Life</div>
+  <p class="lead">伦敦：他是无趣的好丈夫、好父亲。巴黎：他住进肮脏的阁楼，穷困潦倒，冷得像块石头——他抢走恩人施特略夫的妻子，又在用完她之后冷漠地看她自杀。"她的身体很美，我正想画一幅裸体。"</p>
+  <p>马赛：他在码头流浪，险些丧命。塔希提：他终于找到自己的伊甸园——娶土著姑娘爱塔，在丛林的木屋里作画，染上麻风病后仍不停笔，失明前把整个屋子的墙壁画满。临终他嘱咐爱塔：把房子连同壁画一起烧掉。他一生潦倒，死后画作震惊世界。</p>
+  <figure>
+    <img src="images/Watercolor_illustration__pictu_2026-12-02T00-12-46.jpg" alt="塔希提作画">
+    <figcaption>在塔希提，他不再属于文明世界——只有画笔、丛林和那轮月亮。</figcaption>
+  </figure>
+</section>
+
+<section class="page" id="p4">
+  <div class="page-num">第 四 页</div>
+  <h2>六个核心思想</h2>
+  <div class="h2-en">Six Core Ideas</div>
+  <div class="cards">
+    <div class="card"><div class="num">01</div><h3>理想 vs 现实</h3><p>月亮与六便士，你低头捡钱还是抬头望月？这是全书抛给每个人的选择。</p></div>
+    <div class="card"><div class="num">02</div><h3>天才与道德</h3><p>思特里克兰德是天才，也是"人渣"。毛姆逼我们思考：伟大能否豁免卑劣？</p></div>
+    <div class="card"><div class="num">03</div><h3>内心的召唤</h3><p>"我必须画画"——不是选择，而是溺水者的挣扎。真正的热爱不由分说。</p></div>
+    <div class="card"><div class="num">04</div><h3>文明的逃离</h3><p>从伦敦到塔希提：他一路抛弃的，正是我们拼命拥有的。</p></div>
+    <div class="card"><div class="num">05</div><h3>美的纯粹</h3><p>他不卖画、不解释、不留恋——创作本身就是报偿，与掌声无关。</p></div>
+    <div class="card"><div class="num">06</div><h3>旁观者的局限</h3><p>叙述者"我"永远隔着一层：我们真能理解另一种活法吗？</p></div>
+  </div>
+</section>
+
+<section class="page" id="p5">
+  <div class="page-num">第 五 页</div>
+  <h2>人物谱</h2>
+  <div class="h2-en">Character Map</div>
+  <p>毛姆笔下没有圣人，只有被欲望与软弱驱策的人：</p>
+  <ul class="chapter-list">
+    <li><span class="cname">思特里克兰德</span><span class="cdesc">证券经纪人→画家。冷酷、自私、纯粹——只为画布燃烧的人。</span></li>
+    <li><span class="cname">"我"（叙述者）</span><span class="cdesc">青年作家，毛姆的化身：既厌恶又着迷，既批判又理解的记录者。</span></li>
+    <li><span class="cname">施特略夫</span><span class="cdesc">荷兰画家，善良到可笑：被夺走妻子后，仍愿意原谅与帮助。</span></li>
+    <li><span class="cname">勃朗什</span><span class="cdesc">施特略夫之妻，为思特里克兰德殉情——爱欲与自尊的牺牲品。</span></li>
+    <li><span class="cname">思特里克兰德太太</span><span class="cdesc">体面的英国主妇：丈夫"跟女人跑了"她能原谅，"为理想跑了"她不能——后者无可挽回。</span></li>
+    <li><span class="cname">爱塔</span><span class="cdesc">塔希提姑娘，最后岁月里唯一的温柔与忠诚。</span></li>
+    <li><span class="cname">高更（原型）</span><span class="cdesc">现实中的后印象派大师，同样抛弃一切去了塔希提。</span></li>
+  </ul>
+  <figure>
+    <img src="images/Watercolor_illustration__pictu_2026-12-02T00-13-33.jpg" alt="海上明月与六便士">
+    <figcaption>月亮在海上，六便士在沙滩——你看见了哪一个？</figcaption>
+  </figure>
+</section>
+
+<section class="page" id="p6">
+  <div class="page-num">第 六 页</div>
+  <h2>值得抄下来的句子</h2>
+  <div class="h2-en">Sentences to Keep</div>
+  <div class="quote-block">
+    <div class="zh">满地都是六便士，他却抬头看见了月亮。</div>
+    <div class="en">(本书最著名的中文评语，恰是全书最好的注脚)</div>
+  </div>
+  <div class="quote-block">
+    <div class="zh">我告诉你我必须画画。我由不了我自己。一个人要是跌进水里，他游泳得好不好是无关紧要的，反正他得挣扎出去，不然就得淹死。</div>
+    <div class="en">I tell you I've got to paint. I can't help myself.</div>
+  </div>
+  <div class="quote-block">
+    <div class="zh">我用尽了全力，过着平凡的一生。</div>
+    <div class="en">I have striven to live an ordinary life.</div>
+  </div>
+  <div class="quote-block">
+    <div class="zh">美是一种玄妙而奇异的东西，只有灵魂饱受折磨的艺术家才能从混乱的世界中将其提炼出来。</div>
+    <div class="en">Beauty is something wonderful and strange that the artist fashions out of the chaos of the world in the torment of his soul.</div>
+  </div>
+  <div class="quote-block">
+    <div class="zh">人往往不是自己渴望成为的人，而是不得不成为的人。</div>
+    <div class="en">We are not the people we wish to be, but the people we are forced to be.</div>
+  </div>
+</section>
+
+<section class="page" id="p7">
+  <div class="page-num">第 七 页</div>
+  <h2>今天的我们为什么还要读</h2>
+  <div class="h2-en">Why It Still Matters</div>
+  <p class="lead">一百多年后，"月亮与六便士"依然是我们这代人最深的纠结：稳定的工作、体面的生活，还是心里那点儿放不下的热爱？毛姆不给答案——他既不鼓励你辞职追梦，也不嘲笑你安于现状，他只是把两种人生都摊开给你看，并轻声问一句：你选好了吗？</p>
+  <p>也许多数人的答案是：白天捡六便士，晚上看看月亮。而这本书存在的意义，就是让那轮月亮一直在那儿。</p>
+</section>
+
+<footer class="ending">
+  <h2>愿你既能捡起六便士，也记得抬头</h2>
+  <p>"世界上只有少数人能够最终达到自己的理想。我们的生活很单纯、很简朴。我们并不野心勃勃，如果说我们也有骄傲的话，那是因为在想到通过双手获得的劳动成果时的骄傲。"</p>
+  <div class="sig">—— 《月亮与六便士》</div>
+</footer>
+
+<div class="backlink"><a href="../index.html">← 返回经典书籍书架</a></div>
+
+</body>
+</html>

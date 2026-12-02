@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>瓦尔登湖 · 成人绘本</title>
+<style>
+  :root{
+    --paper:#faf6ef;
+    --paper-deep:#f3ede1;
+    --ink:#3a3a34;
+    --ink-soft:#6b6a60;
+    --moss:#5b7163;
+    --lake:#4a7a8c;
+    --clay:#b0703c;
+    --line:#e0d8c8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","STSong","SimSun",Georgia,serif;
+    line-height:1.9;
+    overflow-x:hidden;
+  }
+  /* ---------- 封面 ---------- */
+  .cover{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+    background:
+      radial-gradient(ellipse at 50% 120%, rgba(74,122,140,.12), transparent 60%),
+      var(--paper);
+    padding:4rem 1.5rem;
+  }
+  .cover .eyebrow{
+    letter-spacing:.5em;
+    font-size:.85rem;
+    color:var(--ink-soft);
+    margin-bottom:2rem;
+  }
+  .cover h1{
+    font-size:clamp(3rem,9vw,6.5rem);
+    font-weight:700;
+    letter-spacing:.18em;
+    color:var(--moss);
+    margin-bottom:1rem;
+  }
+  .cover .subtitle{
+    font-size:1.05rem;
+    color:var(--ink-soft);
+    letter-spacing:.2em;
+    margin-bottom:3rem;
+  }
+  .cover .rule{
+    width:64px;height:2px;background:var(--clay);margin-bottom:3rem;
+  }
+  .cover .quote{
+    max-width:560px;
+    font-style:italic;
+    color:var(--ink-soft);
+    font-size:1.05rem;
+  }
+  .scroll-hint{
+    position:absolute;bottom:2.5rem;
+    color:var(--ink-soft);font-size:.8rem;letter-spacing:.3em;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+  /* ---------- 通用版式 ---------- */
+  .page{
+    max-width:860px;
+    margin:0 auto;
+    padding:6rem 1.5rem;
+  }
+  .page-num{
+    text-align:center;
+    font-size:.75rem;
+    letter-spacing:.4em;
+    color:var(--clay);
+    margin-bottom:1.2rem;
+  }
+  .page h2{
+    text-align:center;
+    font-size:clamp(1.6rem,4vw,2.4rem);
+    color:var(--moss);
+    letter-spacing:.15em;
+    margin-bottom:.8rem;
+  }
+  .page .h2-en{
+    text-align:center;
+    font-size:.8rem;
+    letter-spacing:.35em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:3rem;
+  }
+  .page p{margin-bottom:1.4rem;font-size:1.05rem;text-align:justify;}
+  .lead::first-letter{
+    float:left;
+    font-size:3.4em;
+    line-height:.9;
+    padding-right:.12em;
+    color:var(--lake);
+    font-weight:700;
+  }
+  figure{margin:3rem 0;text-align:center;}
+  figure img{
+    width:100%;
+    border-radius:6px;
+    box-shadow:0 12px 40px rgba(58,58,52,.18);
+    border:8px solid #fff;
+  }
+  figcaption{
+    margin-top:.9rem;
+    font-size:.85rem;
+    color:var(--ink-soft);
+    letter-spacing:.1em;
+  }
+  /* 分隔页 */
+  .divider{
+    max-width:860px;margin:0 auto;padding:0 1.5rem;
+  }
+  .divider .band{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:2.5rem 0;
+    text-align:center;
+    color:var(--ink-soft);
+    font-style:italic;
+    letter-spacing:.12em;
+  }
+  /* 卡片组 */
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:1.2rem;
+    margin-top:2.5rem;
+  }
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:1.8rem 1.5rem;
+    box-shadow:0 4px 18px rgba(58,58,52,.06);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(58,58,52,.12);}
+  .card .num{
+    font-size:1.8rem;font-weight:700;color:var(--lake);
+    font-family:Georgia,serif;margin-bottom:.5rem;
+  }
+  .card h3{font-size:1.1rem;color:var(--moss);margin-bottom:.6rem;letter-spacing:.08em;}
+  .card p{font-size:.92rem;color:var(--ink-soft);text-align:left;line-height:1.75;margin:0;}
+  /* 金句 */
+  .quote-block{
+    background:var(--paper-deep);
+    border-left:4px solid var(--clay);
+    padding:1.6rem 2rem;
+    margin:2rem 0;
+    border-radius:0 8px 8px 0;
+  }
+  .quote-block .zh{font-size:1.15rem;color:var(--ink);margin-bottom:.6rem;}
+  .quote-block .en{font-size:.88rem;color:var(--ink-soft);font-style:italic;}
+  /* 章节表 */
+  .chapter-list{list-style:none;margin-top:2rem;}
+  .chapter-list li{
+    display:flex;gap:1.2rem;align-items:baseline;
+    padding:1rem .5rem;
+    border-bottom:1px dashed var(--line);
+  }
+  .chapter-list .cname{
+    min-width:7.5em;font-weight:700;color:var(--moss);letter-spacing:.05em;
+  }
+  .chapter-list .cdesc{font-size:.95rem;color:var(--ink-soft);}
+  /* 结尾 */
+  .ending{
+    min-height:80vh;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;padding:4rem 1.5rem;
+    background:linear-gradient(to bottom, var(--paper), #eef2ee);
+  }
+  .ending h2{font-size:clamp(1.8rem,5vw,3rem);color:var(--lake);letter-spacing:.2em;margin-bottom:2rem;}
+  .ending p{max-width:620px;color:var(--ink-soft);font-size:1.05rem;}
+  .ending .sig{margin-top:3rem;font-size:.85rem;letter-spacing:.3em;color:var(--clay);}
+  .toc{
+    position:fixed;top:50%;right:1.2rem;transform:translateY(-50%);
+    display:flex;flex-direction:column;gap:.9rem;z-index:10;
+  }
+  .toc a{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--line);display:block;
+    transition:background .2s;
+  }
+  .toc a:hover{background:var(--moss);}
+  @media(max-width:900px){.toc{display:none;}}
+  @media print{.toc,.scroll-hint{display:none;}}
+</style>
+</head>
+<body>
+
+<nav class="toc">
+  <a href="#cover" title="封面"></a>
+  <a href="#p1" title="这本书是什么"></a>
+  <a href="#p2" title="作者梭罗"></a>
+  <a href="#p3" title="实验：住进森林"></a>
+  <a href="#p4" title="核心思想"></a>
+  <a href="#p5" title="四季篇章"></a>
+  <a href="#p6" title="金句"></a>
+  <a href="#p7" title="为何仍要读"></a>
+</nav>
+
+<!-- 封面 -->
+<header class="cover" id="cover">
+  <div class="eyebrow">一 本 给 成 年 人 的 绘 本</div>
+  <h1>瓦尔登湖</h1>
+  <div class="subtitle">WALDEN · 梭罗 著 · 1854</div>
+  <div class="rule"></div>
+  <p class="quote">"我步入丛林，因为我希望活得有意义，只面对生活中最本质的事实。"</p>
+  <div class="scroll-hint">向 下 翻 页 ↓</div>
+</header>
+
+<!-- 第一页 -->
+<section class="page" id="p1">
+  <div class="page-num">第 一 页</div>
+  <h2>这本书是什么</h2>
+  <div class="h2-en">What is this book</div>
+  <p class="lead">《瓦尔登湖》是美国作家亨利·戴维·梭罗（Henry David Thoreau）的散文集，1854 年出版。它记录了梭罗在瓦尔登湖畔独居两年两个月又两天的真实生活——自己动手盖木屋、种豆、观察自然、读书与思考。</p>
+  <p>但它不是一本"野外生存手册"。梭罗真正做的，是一场<b>生活实验</b>：如果把物质需求压缩到最低，一个人能不能把省下来的时间，全部用来"真正地活着"？全书共 18 章，以四季为序，从盛夏写到次年春天，冰湖解冻，象征心灵的新生。</p>
+  <figure>
+    <img src="images/Watercolor_picture_book_illust_2026-12-01T23-58-28.jpg" alt="瓦尔登湖畔的小木屋">
+    <figcaption>瓦尔登湖畔的清晨——梭罗亲手搭建的小木屋，造价 28.125 美元。</figcaption>
+  </figure>
+</section>
+
+<div class="divider"><div class="band">"简单些，再简单些！"—— Simplify, simplify!</div></div>
+
+<!-- 第二页 -->
+<section class="page" id="p2">
+  <div class="page-num">第 二 页</div>
+  <h2>作者：梭罗</h2>
+  <div class="h2-en">About Thoreau · 1817–1862</div>
+  <p><b>亨利·戴维·梭罗</b>，哈佛大学毕业生，超验主义（Transcendentalism）代表人物，爱默生的学生与挚友。他做过铅笔工、教师、土地测量员，却一生拒绝被"体面职业"定义。</p>
+  <p>1845 年 7 月 4 日（美国独立日），28 岁的他搬进瓦尔登湖畔的木屋——选择这一天，是一次"个人的独立宣言"。他还是废奴主义者和公民不服从思想的先驱，《论公民的不服从》后来影响了甘地与马丁·路德·金。1862 年，他因肺结核去世，年仅 44 岁。</p>
+</section>
+
+<!-- 第三页 -->
+<section class="page" id="p3">
+  <div class="page-num">第 三 页</div>
+  <h2>实验：住进森林</h2>
+  <div class="h2-en">The Experiment</div>
+  <p class="lead">梭罗在书中算了一笔著名的账：木屋造价 28 美元，每年维持生计只需劳作约六周。其余时间呢？散步、读书、写作、观察豆田与潜鸟——他把省下的时间全部"浪费"在了生活本身上。</p>
+  <p>他的结论直指现代人的困境：<b>"人们成了工具的工具。"</b> 我们拼命工作去购买自己并不需要的东西，然后用余生为这些东西还债。他并非反对劳动，而是追问：劳动究竟是为了生活，还是生活早已被劳动吞没？</p>
+  <figure>
+    <img src="images/Watercolor_picture_book_illust_2026-12-01T23-58-40.jpg" alt="梭罗在豆田劳作">
+    <figcaption>豆田、土拨鼠与午后的阳光——劳作也可以是诗。</figcaption>
+  </figure>
+</section>
+
+<!-- 第四页 -->
+<section class="page" id="p4">
+  <div class="page-num">第 四 页</div>
+  <h2>六个核心思想</h2>
+  <div class="h2-en">Six Core Ideas</div>
+  <div class="cards">
+    <div class="card">
+      <div class="num">01</div>
+      <h3>简单生活</h3>
+      <p>把需求降到最少，才能看清什么是真正必需的。物质越简单，精神越自由。</p>
+    </div>
+    <div class="card">
+      <div class="num">02</div>
+      <h3>亲近自然</h3>
+      <p>自然不是风景，而是老师与治愈者。人在自然中重新找回完整的自己。</p>
+    </div>
+    <div class="card">
+      <div class="num">03</div>
+      <h3>精神独立</h3>
+      <p>不盲从舆论与习俗，"如果一个人与他的同伴步调不一，也许是他听见了不同的鼓声。"</p>
+    </div>
+    <div class="card">
+      <div class="num">04</div>
+      <h3>自省与觉察</h3>
+      <p>独处不是孤独，而是与自己对话。"我从未找到过比独处更好的同伴。"</p>
+    </div>
+    <div class="card">
+      <div class="num">05</div>
+      <h3>批判消费主义</h3>
+      <p>警惕被物欲驱使的生活——人拥有物品，物品也在占有人。</p>
+    </div>
+    <div class="card">
+      <div class="num">06</div>
+      <h3>活在当下</h3>
+      <p>"清晨是我醒来、心中便有黎明的时刻。"时间是最贵重的财富，要清醒地使用它。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 第五页 -->
+<section class="page" id="p5">
+  <div class="page-num">第 五 页</div>
+  <h2>十八个篇章</h2>
+  <div class="h2-en">Chapter Map</div>
+  <p>全书以湖畔的一年为经、心灵历程为纬，以下是主要篇章的知识地图：</p>
+  <ul class="chapter-list">
+    <li><span class="cname">经济篇</span><span class="cdesc">全书最长的一章：生活成本清单与"何为必需品"的追问。</span></li>
+    <li><span class="cname">我生活的地方，为何生活</span><span class="cdesc">阐明实验动机："我希望能深思熟虑地生活。"</span></li>
+    <li><span class="cname">阅读</span><span class="cdesc">读真正的经典，与古代最伟大的心灵交谈。</span></li>
+    <li><span class="cname">声音</span><span class="cdesc">火车声、钟声与自然的声响——倾听即存在。</span></li>
+    <li><span class="cname">孤独</span><span class="cdesc">独处之美："我从未感到寂寞，也丝毫未受寂寞之苦。"</span></li>
+    <li><span class="cname">访客</span><span class="cdesc">与伐木工人、诗人的交往，真诚胜过礼节。</span></li>
+    <li><span class="cname">豆田</span><span class="cdesc">种豆不为收成，而是为了与土地相处。</span></li>
+    <li><span class="cname">湖</span><span class="cdesc">全书的明珠：瓦尔登湖是"大地的眼睛"。</span></li>
+    <li><span class="cname">冬日动物 / 冬日的湖</span><span class="cdesc">严寒中的观察，冰封之下仍有生机。</span></li>
+    <li><span class="cname">春天 / 结束语</span><span class="cdesc">冰湖解冻，春天归来：觉醒与重生。</span></li>
+  </ul>
+  <figure>
+    <img src="images/Watercolor_picture_book_illust_2026-12-01T23-58-53.jpg" alt="冬日冰封的瓦尔登湖">
+    <figcaption>冬日的瓦尔登湖——冰层之下，是沉睡的蓝，也是等待苏醒的春天。</figcaption>
+  </figure>
+</section>
+
+<!-- 第六页 -->
+<section class="page" id="p6">
+  <div class="page-num">第 六 页</div>
+  <h2>值得抄下来的句子</h2>
+  <div class="h2-en">Sentences to Keep</div>
+  <div class="quote-block">
+    <div class="zh">我步入丛林，因为我希望活得有意义，只面对生活中最本质的事实，看看我是否能学会生活要教给我的东西，免得临死时才发现自己并没有真正活过。</div>
+    <div class="en">I went to the woods because I wished to live deliberately...</div>
+  </div>
+  <div class="quote-block">
+    <div class="zh">大部分人过着沉默而绝望的生活。</div>
+    <div class="en">The mass of men lead lives of quiet desperation.</div>
+  </div>
+  <div class="quote-block">
+    <div class="zh">湖泊是大地的眼睛；凝视它的人，可以测出自己本性的深浅。</div>
+    <div class="en">A lake is the landscape's most beautiful and expressive feature. It is earth's eye.</div>
+  </div>
+  <div class="quote-block">
+    <div class="zh">如果一个人自信地朝着他梦想的方向前进，努力过他想象中的生活，他将在平常的日子里遇见意想不到的成功。</div>
+    <div class="en">If one advances confidently in the direction of his dreams...</div>
+  </div>
+  <div class="quote-block">
+    <div class="zh">多余的财富只能买多余的东西。灵魂必需的东西，金钱一样也买不到。</div>
+    <div class="en">Superfluous wealth can buy superfluities only.</div>
+  </div>
+</section>
+
+<!-- 第七页 -->
+<section class="page" id="p7">
+  <div class="page-num">第 七 页</div>
+  <h2>今天的我们为什么还要读</h2>
+  <div class="h2-en">Why It Still Matters</div>
+  <p class="lead">一百七十年后，我们不必真的搬进森林。但《瓦尔登湖》提出的问题比当年更锋利：在信息过载、消费狂奔的时代，你的时间花在了哪里？你的生活是你自己选择的，还是被默认设置推着走的？</p>
+  <p>它影响了从甘地、马丁·路德·金到海子、苇岸的无数读者；它是自然文学的源头之一，也是每个现代人案头的一面镜子。读它的方式可以很简单：睡前读十页，像有人在湖边轻声跟你说话。</p>
+</section>
+
+<footer class="ending">
+  <h2>愿你也听见自己的鼓声</h2>
+  <p>"如果一个人与同伴的步调不一致，也许因为他听见的是不同的鼓声。让他按自己听见的节奏前进吧，无论那节奏多么遥远。"</p>
+  <div class="sig">—— 《瓦尔登湖》· 结束语</div>
+</footer>
+
+<div class="backlink"><a href="../index.html">← 返回经典书籍书架</a></div>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>百年孤独 · 成人绘本</title>
+<style>
+  :root{
+    --paper:#f7f4ec;
+    --paper-deep:#efe9d8;
+    --ink:#3b3831;
+    --ink-soft:#6f6a5b;
+    --jungle:#3e6b4f;
+    --sun:#c8961e;
+    --rain:#4b6f7c;
+    --line:#e2dac6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","STSong","SimSun",Georgia,serif;
+    line-height:1.9;
+    overflow-x:hidden;
+  }
+  .cover{
+    min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;position:relative;padding:4rem 1.5rem;
+    background:radial-gradient(ellipse at 50% 120%, rgba(200,150,30,.13), transparent 60%), var(--paper);
+  }
+  .cover .eyebrow{letter-spacing:.5em;font-size:.85rem;color:var(--ink-soft);margin-bottom:2rem;}
+  .cover h1{font-size:clamp(2.6rem,8vw,5.8rem);font-weight:700;letter-spacing:.18em;color:var(--jungle);margin-bottom:1rem;}
+  .cover .subtitle{font-size:1.05rem;color:var(--ink-soft);letter-spacing:.2em;margin-bottom:3rem;}
+  .cover .rule{width:64px;height:2px;background:var(--sun);margin-bottom:3rem;}
+  .cover .quote{max-width:560px;font-style:italic;color:var(--ink-soft);font-size:1.05rem;}
+  .scroll-hint{position:absolute;bottom:2.5rem;color:var(--ink-soft);font-size:.8rem;letter-spacing:.3em;animation:bob 2.4s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+  .page{max-width:860px;margin:0 auto;padding:6rem 1.5rem;}
+  .page-num{text-align:center;font-size:.75rem;letter-spacing:.4em;color:var(--sun);margin-bottom:1.2rem;}
+  .page h2{text-align:center;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--jungle);letter-spacing:.15em;margin-bottom:.8rem;}
+  .page .h2-en{text-align:center;font-size:.8rem;letter-spacing:.35em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:3rem;}
+  .page p{margin-bottom:1.4rem;font-size:1.05rem;text-align:justify;}
+  .lead::first-letter{float:left;font-size:3.4em;line-height:.9;padding-right:.12em;color:var(--sun);font-weight:700;}
+  figure{margin:3rem 0;text-align:center;}
+  figure img{width:100%;border-radius:6px;box-shadow:0 12px 40px rgba(59,56,49,.18);border:8px solid #fff;}
+  figcaption{margin-top:.9rem;font-size:.85rem;color:var(--ink-soft);letter-spacing:.1em;}
+  .divider{max-width:860px;margin:0 auto;padding:0 1.5rem;}
+  .divider .band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:2.5rem 0;text-align:center;color:var(--ink-soft);font-style:italic;letter-spacing:.12em;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;margin-top:2.5rem;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:1.8rem 1.5rem;box-shadow:0 4px 18px rgba(59,56,49,.06);transition:transform .25s ease, box-shadow .25s ease;}
+  .card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(59,56,49,.12);}
+  .card .num{font-size:1.8rem;font-weight:700;color:var(--sun);font-family:Georgia,serif;margin-bottom:.5rem;}
+  .card h3{font-size:1.1rem;color:var(--jungle);margin-bottom:.6rem;letter-spacing:.08em;}
+  .card p{font-size:.92rem;color:var(--ink-soft);text-align:left;line-height:1.75;margin:0;}
+  .quote-block{background:var(--paper-deep);border-left:4px solid var(--rain);padding:1.6rem 2rem;margin:2rem 0;border-radius:0 8px 8px 0;}
+  .quote-block .zh{font-size:1.15rem;color:var(--ink);margin-bottom:.6rem;}
+  .quote-block .en{font-size:.88rem;color:var(--ink-soft);font-style:italic;}
+  .chapter-list{list-style:none;margin-top:2rem;}
+  .chapter-list li{display:flex;gap:1.2rem;align-items:baseline;padding:1rem .5rem;border-bottom:1px dashed var(--line);}
+  .chapter-list .cname{min-width:9.5em;font-weight:700;color:var(--jungle);letter-spacing:.05em;}
+  .chapter-list .cdesc{font-size:.95rem;color:var(--ink-soft);}
+  .ending{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4rem 1.5rem;background:linear-gradient(to bottom, var(--paper), #eae6d6);}
+  .ending h2{font-size:clamp(1.8rem,5vw,3rem);color:var(--jungle);letter-spacing:.2em;margin-bottom:2rem;}
+  .ending p{max-width:620px;color:var(--ink-soft);font-size:1.05rem;}
+  .ending .sig{margin-top:3rem;font-size:.85rem;letter-spacing:.3em;color:var(--sun);}
+  .toc{position:fixed;top:50%;right:1.2rem;transform:translateY(-50%);display:flex;flex-direction:column;gap:.9rem;z-index:10;}
+  .toc a{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;transition:background .2s;}
+  .toc a:hover{background:var(--jungle);}
+  .backlink{text-align:center;padding:2rem;font-size:.9rem;}
+  .backlink a{color:var(--jungle);text-decoration:none;border-bottom:1px solid var(--line);}
+  @media(max-width:900px){.toc{display:none;}}
+</style>
+</head>
+<body>
+
+<nav class="toc">
+  <a href="#cover" title="封面"></a>
+  <a href="#p1" title="这本书是什么"></a>
+  <a href="#p2" title="作者马尔克斯"></a>
+  <a href="#p3" title="马孔多的百年"></a>
+  <a href="#p4" title="核心思想"></a>
+  <a href="#p5" title="家族七代谱"></a>
+  <a href="#p6" title="金句"></a>
+  <a href="#p7" title="为何仍要读"></a>
+</nav>
+
+<header class="cover" id="cover">
+  <div class="eyebrow">一 本 给 成 年 人 的 绘 本</div>
+  <h1>百年孤独</h1>
+  <div class="subtitle">CIEN AÑOS DE SOLEDAD · 马尔克斯 著 · 1967</div>
+  <div class="rule"></div>
+  <p class="quote">"过去都是假的，回忆是一条没有归途的路。"</p>
+  <div class="scroll-hint">向 下 翻 页 ↓</div>
+</header>
+
+<section class="page" id="p1">
+  <div class="page-num">第 一 页</div>
+  <h2>这本书是什么</h2>
+  <div class="h2-en">What is this book</div>
+  <p class="lead">《百年孤独》是哥伦比亚作家加西亚·马尔克斯 1967 年出版的长篇小说，魔幻现实主义的巅峰之作，也是 1982 年诺贝尔文学奖授奖词中特别致敬的作品。它讲述了布恩迪亚家族七代人在虚构小镇马孔多的一百年兴衰。</p>
+  <p>在这个世界里，失眠会传染、死人会回来聊天、大雨一下四年十一个月零两天、美人儿抓着床单飞上天——荒诞被写得像新闻，日常反而像神话。因为拉丁美洲的现实，本就比小说更魔幻。</p>
+  <figure>
+    <img src="images/Watercolor_illustration__magic_2026-12-02T00-10-43.jpg" alt="马孔多村庄与黄色蝴蝶">
+    <figcaption>马孔多：二十户泥砖房，沿河排开，河里石子洁白光滑如史前巨蛋。</figcaption>
+  </figure>
+</section>
+
+<div class="divider"><div class="band">"生命中真正重要的不是你遭遇了什么，而是你记住了哪些事，又是如何铭记的。"</div></div>
+
+<section class="page" id="p2">
+  <div class="page-num">第 二 页</div>
+  <h2>作者：马尔克斯</h2>
+  <div class="h2-en">About García Márquez · 1927–2014</div>
+  <p><b>加夫列尔·加西亚·马尔克斯</b>，哥伦比亚作家、记者，拉丁美洲文学爆炸的主将。他出生在外祖父母的老宅里——外祖母讲鬼故事时面不改色的语气，成了《百年孤独》的叙事腔调；小镇阿拉卡塔卡，就是马孔多的原型。</p>
+  <p>1965 年，他驱车前往阿卡普尔科的途中突然掉头回家，把自己关进书房十八个月，妻子卖车赊账维持生计——出来时已欠下巨债，手里多了一部改变文学史的手稿。代表作还有《霍乱时期的爱情》《族长的秋天》。</p>
+</section>
+
+<section class="page" id="p3">
+  <div class="page-num">第 三 页</div>
+  <h2>马孔多的百年</h2>
+  <div class="h2-en">A Century in Macondo</div>
+  <p class="lead">第一代的何塞·阿尔卡蒂奥·布恩迪亚带领族人翻越大山，在沼泽边建起马孔多。吉普赛人年年带来磁铁、冰块与炼金术；老布恩迪亚想把村庄连上文明，却在晚年被捆在栗树下，与自己的幽灵对话。</p>
+  <p>此后百年，马孔多经历了内战、香蕉公司、大屠杀与那场下了近五年的雨。家族里每一个叫"奥雷里亚诺"的都孤僻敏锐，每一个叫"阿尔卡蒂奥"的都冲动鲁莽——名字如轮回，孤独如基因。当最后一个长着猪尾巴的婴儿出生，羊皮卷的预言被译出：这个家族的第一个人被捆在树上，最后一个人正被蚂蚁吃掉。飓风随即抹去马孔多，仿佛它从未存在。</p>
+  <figure>
+    <img src="images/Watercolor_illustration__magic_2026-12-02T00-11-04.jpg" alt="吉普赛人展示冰块">
+    <figcaption>"这是我们这个时代最伟大的发明。"——老布恩迪亚摸到了人生中的第一块冰。</figcaption>
+  </figure>
+</section>
+
+<section class="page" id="p4">
+  <div class="page-num">第 四 页</div>
+  <h2>六个核心思想</h2>
+  <div class="h2-en">Six Core Ideas</div>
+  <div class="cards">
+    <div class="card"><div class="num">01</div><h3>孤独的宿命</h3><p>家族每个人都以各自的方式孤独：爱的无能，是布恩迪亚家共同的胎记。</p></div>
+    <div class="card"><div class="num">02</div><h3>时间的循环</h3><p>时间不是直线而是圆圈——名字、性格、命运，一代代重复上演。</p></div>
+    <div class="card"><div class="num">03</div><h3>魔幻即现实</h3><p>飞毯与暴雨并存于日常：在拉丁美洲，现实本身就是魔幻的。</p></div>
+    <div class="card"><div class="num">04</div><h3>记忆的脆弱</h3><p>失眠瘟疫让人忘记物品的名字——一个民族失忆了，就会失去自己。</p></div>
+    <div class="card"><div class="num">05</div><h3>文明的代价</h3><p>铁路、香蕉公司带来"进步"，也带来剥削与屠杀，然后被遗忘。</p></div>
+    <div class="card"><div class="num">06</div><h3>爱与救赎</h3><p>唯一打破孤独的钥匙是爱——而这个家族，恰恰不曾学会。</p></div>
+  </div>
+</section>
+
+<section class="page" id="p5">
+  <div class="page-num">第 五 页</div>
+  <h2>布恩迪亚家族七代谱</h2>
+  <div class="h2-en">The Buendía Family</div>
+  <p>名字会重复，命运会轮回，记住这几条线就不会迷路：</p>
+  <ul class="chapter-list">
+    <li><span class="cname">第一代</span><span class="cdesc">老布恩迪亚 × 乌尔苏拉——创业者与家族的定海神针（活到 120 岁）。</span></li>
+    <li><span class="cname">第二代</span><span class="cdesc">奥雷里亚诺上校：发动 32 场起义全部失败，晚年做小金鱼，做了化、化了做。</span></li>
+    <li><span class="cname">第二代</span><span class="cdesc">阿尔卡蒂奥：暴烈的革命者；阿玛兰妲：织寿衣的贞女，死于爱情的无能。</span></li>
+    <li><span class="cname">第三代</span><span class="cdesc">阿尔卡蒂奥（马孔多独裁者，被枪决）、奥雷里亚诺·何塞。</span></li>
+    <li><span class="cname">第四代</span><span class="cdesc">美人儿蕾梅黛丝：抓着床单升天；双胞胎阿尔卡蒂奥第二（大屠杀幸存者）与奥雷里亚诺第二。</span></li>
+    <li><span class="cname">第五代</span><span class="cdesc">梅梅（黄蝴蝶恋人）、阿玛兰妲·乌尔苏拉等。</span></li>
+    <li><span class="cname">第六代</span><span class="cdesc">奥雷里亚诺·巴比伦：破译羊皮卷的人，爱上了自己的姨母。</span></li>
+    <li><span class="cname">第七代</span><span class="cdesc">长着猪尾巴的婴儿——预言应验，家族与小镇同归于飓风。</span></li>
+  </ul>
+  <figure>
+    <img src="images/Watercolor_illustration__magic_2026-12-02T00-11-25.jpg" alt="下了四年的雨">
+    <figcaption>"雨下了四年十一个月零两天。"——雨停之后，马孔多已是一片废墟。</figcaption>
+  </figure>
+</section>
+
+<section class="page" id="p6">
+  <div class="page-num">第 六 页</div>
+  <h2>值得抄下来的句子</h2>
+  <div class="h2-en">Sentences to Keep</div>
+  <div class="quote-block">
+    <div class="zh">许多年之后，面对行刑队，奥雷里亚诺·布恩迪亚上校将会回想起父亲带他去见识冰块的那个遥远的下午。</div>
+    <div class="en">Many years later, as he faced the firing squad, Colonel Aureliano Buendía was to remember that distant afternoon when his father took him to discover ice.</div>
+  </div>
+  <div class="quote-block">
+    <div class="zh">过去都是假的，回忆是一条没有归途的路，以往的一切春天都无法复原。</div>
+    <div class="en">The past was a lie, memory has no return, every spring gone by could never be recovered.</div>
+  </div>
+  <div class="quote-block">
+    <div class="zh">生命中真正重要的不是你遭遇了什么，而是你记住了哪些事，又是如何铭记的。</div>
+    <div class="en">What matters in life is not what happens to you but what you remember and how you remember it.</div>
+  </div>
+  <div class="quote-block">
+    <div class="zh">一个幸福晚年的秘诀不是别的，而是与孤寂签订一个体面的协定。</div>
+    <div class="en">The secret of a good old age is simply an honorable pact with solitude.</div>
+  </div>
+  <div class="quote-block">
+    <div class="zh">因为注定经受百年孤独的家族不会有第二次机会在大地上出现。</div>
+    <div class="en">Races condemned to one hundred years of solitude did not have a second opportunity on earth.</div>
+  </div>
+</section>
+
+<section class="page" id="p7">
+  <div class="page-num">第 七 页</div>
+  <h2>今天的我们为什么还要读</h2>
+  <div class="h2-en">Why It Still Matters</div>
+  <p class="lead">每个家族都有自己的"马孔多"：重复的名字、轮回的性格、说不出口的往事。《百年孤独》让我们看见——孤独不是个人的缺陷，而是人类共同的处境；记忆不是负担，而是对抗遗忘与虚无的唯一武器。</p>
+  <p>读它不必害怕人名。把它当作一个老人在午后讲家族旧事：听着听着，你会分不清哪些是魔幻、哪些是现实——就像我们的生活本身。</p>
+</section>
+
+<footer class="ending">
+  <h2>飓风过后，再无马孔多</h2>
+  <p>"因为注定经受百年孤独的家族，不会有第二次机会在大地上出现。"</p>
+  <div class="sig">—— 《百年孤独》· 尾声</div>
+</footer>
+
+<div class="backlink"><a href="../index.html">← 返回经典书籍书架</a></div>
+
+</body>
+</html>
